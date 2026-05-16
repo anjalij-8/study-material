@@ -1,0 +1,20 @@
+import javax.swing.*;
+
+public class LayeredPaneExample {
+    public static void main(String[] args) {
+        JFrame frame = new JFrame("LayeredPane Example");
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.setSize(400, 300);
+
+        JLayeredPane layeredPane = new JLayeredPane();
+        layeredPane.setPreferredSize(frame.getSize());
+
+        JLabel label = new JLabel("Hello, World!");
+        label.setBounds(100, 100, 200, 50);
+
+        layeredPane.add(label, 0);
+
+        frame.setContentPane(layeredPane);
+        frame.setVisible(true);
+    }
+}

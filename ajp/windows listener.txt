@@ -1,0 +1,53 @@
+import java.awt.*;
+import java.awt.event.*;
+
+public class WindowEventExample extends Frame {
+    
+    public WindowEventExample() {
+        // Set the frame properties
+        setSize(300, 300);
+        setTitle("Window Event Example");
+        
+        // Create and register the window listener
+        WindowListener windowListener = new WindowListener() {
+            public void windowOpened(WindowEvent e) {
+                System.out.println("Window Opened");
+            }
+
+            public void windowClosing(WindowEvent e) {
+                System.out.println("Window Closing");
+                System.exit(0);
+            }
+
+            public void windowClosed(WindowEvent e) {
+                System.out.println("Window Closed");
+            }
+
+            public void windowIconified(WindowEvent e) {
+                System.out.println("Window Iconified");
+            }
+
+            public void windowDeiconified(WindowEvent e) {
+                System.out.println("Window Deiconified");
+            }
+
+            public void windowActivated(WindowEvent e) {
+                System.out.println("Window Activated");
+            }
+
+            public void windowDeactivated(WindowEvent e) {
+                System.out.println("Window Deactivated");
+            }
+        };
+
+        // Register the window listener with the frame
+        addWindowListener(windowListener);
+        
+        // Show the frame
+        setVisible(true);
+    }
+    
+    public static void main(String[] args) {
+        new WindowEventExample();
+    }
+}

@@ -1,0 +1,65 @@
+mouse entered
+mouse excited
+mouse clicked
+mouse pressed
+mouse released
+
+mouse moved
+mouse dragged-----mousemotionlistener
+
+import java.awt.*;
+import java.awt.event.*;
+
+public class MouseListenerExample extends Frame {
+    
+    public MouseListenerExample() {
+        // Set the frame properties
+        setSize(300, 300);
+        setTitle("Mouse Listener Example");
+        
+        // Create and register the mouse listener
+        MouseListener mouseListener = new MouseListener() {
+            public void mouseClicked(MouseEvent e) {
+                System.out.println("Mouse Clicked");
+            }
+
+            public void mousePressed(MouseEvent e) {
+                System.out.println("Mouse Pressed");
+            }
+
+            public void mouseReleased(MouseEvent e) {
+                System.out.println("Mouse Released");
+            }
+
+            public void mouseEntered(MouseEvent e) {
+                System.out.println("Mouse Entered");
+            }
+
+            public void mouseExited(MouseEvent e) {
+                System.out.println("Mouse Exited");
+            }
+        };
+
+        // Create and register the mouse motion listener
+        MouseMotionListener mouseMotionListener = new MouseMotionListener() {
+            public void mouseMoved(MouseEvent e) {
+                System.out.println("Mouse Moved");
+            }
+
+            public void mouseDragged(MouseEvent e) {
+                System.out.println("Mouse Dragged");
+            }
+        };
+
+        // Register the listeners with the frame
+        addMouseListener(mouseListener);
+        addMouseMotionListener(mouseMotionListener);
+        
+        // Show the frame
+        setVisible(true);
+    }
+    
+    public static void main(String[] args) {
+        new MouseListenerExample();
+    }
+}

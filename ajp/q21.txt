@@ -1,0 +1,58 @@
+
+//Write a program to design a form using components textbox, textfield, checkbox, button, list 
+and event handling.
+
+import java.awt.*;
+import java.awt.event.*;
+
+public class FormDesignExample {
+    public static void main(String[] args) {
+        // Create a frame to hold the components
+        Frame frame = new Frame("Form Design Example");
+        
+        // Set the layout manager for the frame
+        frame.setLayout(new FlowLayout());
+        
+        // Create a label and text field for name
+        Label nameLabel = new Label("Name:");
+        TextField nameTextField = new TextField(20);
+        
+        // Create a label and text field for email
+        Label emailLabel = new Label("Email:");
+        TextField emailTextField = new TextField(20);
+        
+        // Create a checkbox for agreement
+        Checkbox agreementCheckbox = new Checkbox("I agree to the terms and conditions");
+        
+        // Create a button
+        Button submitButton = new Button("Submit");
+        
+        // Create a list for display
+        List displayList = new List(5);
+        
+        // Add an action listener to the button
+        submitButton.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                String name = nameTextField.getText();
+                String email = emailTextField.getText();
+                String agreement = agreementCheckbox.getState() ? "Agreed" : "Not Agreed";
+                
+                String displayText = "Name: " + name + ", Email: " + email + ", Agreement: " + agreement;
+                displayList.add(displayText);
+            }
+        });
+        
+        // Add the components to the frame
+        frame.add(nameLabel);
+        frame.add(nameTextField);
+        frame.add(emailLabel);
+        frame.add(emailTextField);
+        frame.add(agreementCheckbox);
+        frame.add(submitButton);
+        frame.add(displayList);
+        
+        // Set the frame size and make it visible
+        frame.setSize(300, 300);
+        frame.setVisible(true);
+    }
+}

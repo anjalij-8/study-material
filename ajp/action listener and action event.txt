@@ -1,0 +1,35 @@
+import java.awt.*;
+import java.awt.event.*;
+
+public class ActionListenerExample extends Frame {
+    
+    public ActionListenerExample() {
+        // Set the frame properties
+        setSize(300, 200);
+        setTitle("Action Listener Example");
+        
+        // Create a button
+        Button button = new Button("Click Me");
+        
+        // Create and register the action listener
+        ActionListener actionListener = new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                System.out.println("Button Clicked");
+            }
+        };
+
+        // Register the action listener with the button
+        button.addActionListener(actionListener);
+        
+        // Set layout and add the button to the frame
+        setLayout(new FlowLayout());
+        add(button);
+        
+        // Show the frame
+        setVisible(true);
+    }
+    
+    public static void main(String[] args) {
+        new ActionListenerExample();
+    }
+}
